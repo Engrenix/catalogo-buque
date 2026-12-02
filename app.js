@@ -1,9 +1,10 @@
 // Monta o catálogo a partir de produtos.js. Não precisa mexer aqui.
 (function () {
   const FAIXAS = [
-    { titulo: "Até R$ 50", id: "ate-50", ate: 50 },
-    { titulo: "De R$ 50 a R$ 150", id: "50-a-150", ate: 150 },
-    { titulo: "Acima de R$ 150", id: "acima-150", ate: Infinity },
+    // antes + valor: o texto dos quadradinhos do topo
+    { titulo: "Até R$ 50", antes: "Até", valor: "R$ 50", id: "ate-50", ate: 50 },
+    { titulo: "De R$ 50 a R$ 150", antes: "De R$ 50 a", valor: "R$ 150", id: "50-a-150", ate: 150 },
+    { titulo: "Acima de R$ 150", antes: "Acima de", valor: "R$ 150", id: "acima-150", ate: Infinity },
   ];
 
   const real = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -38,7 +39,7 @@
 
   const raiz = document.getElementById("catalogo");
   let indice = 0;
-  const grupos = FAIXAS.map((f) => ({ titulo: f.titulo, id: f.id, itens: [] }));
+  const grupos = FAIXAS.map((f) => ({ ...f, itens: [] }));
   const semPreco = { titulo: "Consulte o valor", id: "consulte", itens: [] };
   for (const p of PRODUTOS) {
     if (p.preco == null) { semPreco.itens.push(p); continue; }
@@ -64,9 +65,8 @@
     .filter((g) => g.itens.length)
     .map((g) => `
       <a class="faixa-botao" href="#${g.id}">
-        <span class="faixa-nome">${g.titulo}</span>
-        <span class="faixa-qtd">${g.itens.length} ${g.itens.length === 1 ? "buquê" : "buquês"}</span>
-        <span class="faixa-seta" aria-hidden="true">›</span>
+        <span class="faixa-de">${g.antes}</span>
+        <span class="faixa-valor">${g.valor}</span>
       </a>`)
     .join("");
 
