@@ -64,16 +64,22 @@
     return `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(texto)}`;
   }
 
+  // endereço do catálogo (ex.: https://engrenix.github.io/catalogo-buque/)
+  const BASE = location.origin + location.pathname.replace(/[^/]*$/, "");
+  // link de cada buquê: abre a prévia no WhatsApp e leva direto ao item
+  const linkItem = (p) => `${BASE}b/${p.codigo}/`;
+
   const ICONE = document.querySelector("#contato svg").outerHTML;
 
   function cartao(p, i) {
     const art = document.createElement("article");
     art.className = "cartao";
+    art.id = p.codigo;
     const [w, h] = (window.MEDIDAS || {})[p.codigo] || [900, 1200];
     const preco = p.preco == null ? "Consulte o valor" : real(p.preco);
     const msg = p.preco == null
-      ? `Olá! Vi no catálogo e quero o buquê ${p.codigo} "${p.nome}". Qual o valor?`
-      : `Olá! Vi no catálogo e quero o buquê ${p.codigo} "${p.nome}" (${real(p.preco)}).`;
+      ? `Olá! Vi no catálogo e quero o buquê ${p.codigo} "${p.nome}". Qual o valor?\n${linkItem(p)}`
+      : `Olá! Vi no catálogo e quero o buquê ${p.codigo} "${p.nome}" (${real(p.preco)}).\n${linkItem(p)}`;
     art.innerHTML = `
       <img src="img/${p.codigo}.webp" data-codigo="${p.codigo}" width="${w}" height="${h}" alt="${p.nome}"
            ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
@@ -124,6 +130,17 @@
         <span class="faixa-valor">${g.valor}</span>
       </a>`)
     .join("");
+
+  // veio pelo link de um buquê (#B05): rola até ele e destaca
+  function abrirItem() {
+    const alvo = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!alvo || !alvo.classList.contains("cartao")) return;
+    alvo.scrollIntoView({ block: "start" });
+    alvo.classList.add("destaque");
+    setTimeout(() => alvo.classList.remove("destaque"), 4000);
+  }
+  abrirItem();
+  addEventListener("hashchange", abrirItem);
 
   document.getElementById("contato").href =
     linkWhats("Olá! Vi o catálogo da Ternura Flores e queria tirar uma dúvida.");

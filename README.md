@@ -4,6 +4,12 @@ Site de uma página com os buquês da Floricultura Ternura Flores. O pedido é f
 
 Cada buquê tem um **código** (B01, B02…). O código liga a linha da planilha à foto.
 
+## Publicação e prévia no WhatsApp
+
+O site é publicado pelo GitHub Actions (`.github/workflows/publicar.yml`) a cada mudança na `main`. Em **Settings → Pages**, o *Source* precisa estar em **GitHub Actions**.
+
+Na publicação, `ferramentas/gerar-site.py` cria uma página por buquê (`/b/B05/`) com foto, nome e preço, e a imagem de prévia do catálogo. É esse link que vai na mensagem do WhatsApp: mostra a prévia do buquê e, ao tocar, abre o catálogo direto nele. Mudou a planilha ou a foto, a prévia se atualiza sozinha.
+
 ## Mudar preço, nome ou descrição
 
 Abra `produtos.csv` no GitHub, clique no lápis (Edit) e altere a linha do buquê:
@@ -34,4 +40,5 @@ Envie a foto nova para a pasta `img/` com o nome do código, substituindo a anti
 - `loja.js`: nome da loja e número do WhatsApp.
 - `index.html`, `estilo.css`, `app.js`: a página.
 - `img/medidas.js`: tamanho das fotos tratadas (só ajuda a página a não pular enquanto carrega; foto nova funciona sem ele).
+- `ferramentas/gerar-site.py`: monta o site publicado com as prévias (roda sozinho no GitHub).
 - `ferramentas/tratar-fotos.py`: recorta as fotos originais e tira os preços. Rode `python3 ferramentas/tratar-fotos.py`. As originais ficam em `fotos-originais/`, só no computador (`.gitignore`), porque têm os preços antigos.

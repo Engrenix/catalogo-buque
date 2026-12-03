@@ -1,7 +1,8 @@
 :root {
-  --vinho: #7b1e3a;
-  --vinho-escuro: #5c1229;
-  --rosa: #f7e4ea;
+  /* identidade Ternura Flores: verde oliva */
+  --oliva: #5b6b2e;
+  --oliva-escuro: #414d1f;
+  --oliva-claro: #e7ead6;
   --creme: #fffaf7;
   --dourado: #b8893a;
   --texto: #2a1a1f;
@@ -26,7 +27,7 @@ h1, h2, h3, .rodape-marca { font-family: "Playfair Display", Georgia, serif; }
 
 /* ---------- topo ---------- */
 .topo {
-  background: linear-gradient(160deg, var(--vinho) 0%, var(--vinho-escuro) 100%);
+  background: linear-gradient(160deg, var(--oliva) 0%, var(--oliva-escuro) 100%);
   color: #fff;
   text-align: center;
   padding: calc(40px + env(safe-area-inset-top)) 24px 48px;
@@ -39,28 +40,28 @@ h1, h2, h3, .rodape-marca { font-family: "Playfair Display", Georgia, serif; }
   color: #f1d9a8;
 }
 .topo h1 { font-size: 44px; line-height: 1.1; margin: 6px 0 8px; font-weight: 700; }
-.topo-frase { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 20px; color: #f7e4ea; }
+.topo-frase { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 20px; color: #eef1e0; }
 
 main { max-width: 560px; margin: 0 auto; padding: 0 16px; }
 
 /* ---------- como pedir ---------- */
 .como-pedir {
   background: #fff;
-  border: 2px solid var(--rosa);
+  border: 2px solid var(--oliva-claro);
   border-radius: var(--raio);
   padding: 24px 20px;
   margin: -24px 0 8px;
   position: relative;
-  box-shadow: 0 8px 24px rgba(123, 30, 58, .08);
+  box-shadow: 0 8px 24px rgba(65, 77, 31, .10);
 }
-.como-pedir h2 { font-size: 24px; color: var(--vinho); margin-bottom: 16px; text-align: center; }
+.como-pedir h2 { font-size: 24px; color: var(--oliva); margin-bottom: 16px; text-align: center; }
 .como-pedir ol { list-style: none; display: grid; gap: 16px; }
 .como-pedir li { display: flex; gap: 14px; align-items: flex-start; font-size: 18px; }
 .num {
   flex: none;
   width: 36px; height: 36px;
   border-radius: 50%;
-  background: var(--vinho);
+  background: var(--oliva);
   color: #fff;
   font-weight: 700;
   display: grid; place-items: center;
@@ -68,7 +69,7 @@ main { max-width: 560px; margin: 0 auto; padding: 0 16px; }
 
 /* ---------- atalhos por faixa de preço ---------- */
 .faixas-nav { margin-top: 32px; text-align: center; }
-.faixas-nav h2 { font-size: 26px; color: var(--vinho); }
+.faixas-nav h2 { font-size: 26px; color: var(--oliva); }
 .faixas-nav p { color: var(--texto-2); margin: 4px 0 16px; }
 #faixas-botoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .faixa-botao {
@@ -81,15 +82,15 @@ main { max-width: 560px; margin: 0 auto; padding: 0 16px; }
   text-align: center;
   padding: 8px 6px;
   border-radius: 18px;
-  background: var(--vinho);
+  background: var(--oliva);
   color: #fff;
   text-decoration: none;
-  box-shadow: 0 4px 0 var(--vinho-escuro);
+  box-shadow: 0 4px 0 var(--oliva-escuro);
   -webkit-tap-highlight-color: transparent;
 }
-.faixa-botao:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--vinho-escuro); }
+.faixa-botao:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--oliva-escuro); }
 .faixa-botao:focus-visible { outline: 3px solid var(--dourado); outline-offset: 3px; }
-.faixa-de { font-size: 15px; line-height: 1.2; color: #f7d6df; }
+.faixa-de { font-size: 15px; line-height: 1.2; color: #e4ead0; }
 .faixa-valor { font-size: clamp(19px, 6vw, 26px); font-weight: 800; line-height: 1.1; white-space: nowrap; }
 .trocar-faixa {
   display: block;
@@ -98,7 +99,7 @@ main { max-width: 560px; margin: 0 auto; padding: 0 16px; }
   margin-bottom: 8px;
   font-size: 18px;
   font-weight: 600;
-  color: var(--vinho);
+  color: var(--oliva);
 }
 
 /* ---------- faixas de preço ---------- */
@@ -106,7 +107,7 @@ main { max-width: 560px; margin: 0 auto; padding: 0 16px; }
 .faixas-nav { scroll-margin-top: 12px; }
 .faixa h2 {
   font-size: 26px;
-  color: var(--vinho);
+  color: var(--oliva);
   margin: 40px 4px 16px;
   display: flex; align-items: center; gap: 12px;
 }
@@ -120,11 +121,14 @@ main { max-width: 560px; margin: 0 auto; padding: 0 16px; }
   margin-bottom: 24px;
   box-shadow: 0 6px 20px rgba(42, 26, 31, .08);
 }
-.cartao img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: cover; background: var(--rosa); }
+.cartao { scroll-margin-top: 12px; }
+/* buquê aberto pelo link do WhatsApp */
+.cartao.destaque { outline: 4px solid var(--oliva); outline-offset: 2px; }
+.cartao img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: cover; background: var(--oliva-claro); }
 .cartao-texto { padding: 18px 20px 22px; }
 .cartao h3 { font-size: 24px; line-height: 1.25; }
 .descricao { color: var(--texto-2); margin-top: 6px; }
-.preco { font-size: 30px; font-weight: 800; color: var(--vinho); margin: 10px 0 16px; }
+.preco { font-size: 30px; font-weight: 800; color: var(--oliva); margin: 10px 0 16px; }
 .preco.consulte { font-size: 22px; font-weight: 700; }
 
 /* ---------- botão WhatsApp ---------- */
@@ -152,9 +156,9 @@ main { max-width: 560px; margin: 0 auto; padding: 0 16px; }
   margin: 40px auto 0;
   padding: 32px 20px calc(32px + env(safe-area-inset-bottom));
   text-align: center;
-  border-top: 2px solid var(--rosa);
+  border-top: 2px solid var(--oliva-claro);
 }
-.rodape-marca { font-size: 28px; color: var(--vinho); font-weight: 700; }
+.rodape-marca { font-size: 28px; color: var(--oliva); font-weight: 700; }
 .rodape p { margin-bottom: 16px; }
 .rodape-aviso { font-size: 15px; color: var(--texto-2); margin-top: 20px; }
 
