@@ -2,15 +2,36 @@
 
 Site de uma página com os buquês da Floricultura Ternura Flores. O pedido é feito pelo WhatsApp: não tem carrinho, banco de dados nem painel.
 
-## Como mudar
+Cada buquê tem um **código** (B01, B02…). O código liga a linha da planilha à foto.
 
-- **Preço, nome, descrição ou número do WhatsApp:** edite `produtos.js` (as instruções estão no topo do arquivo).
-- **Foto nova:** coloque a original em `fotos-originais/`, acrescente uma linha em `FOTOS` dentro de `ferramentas/tratar-fotos.py` (recorte e, se preciso, remendo para cobrir o preço) e rode `python3 ferramentas/tratar-fotos.py`. A foto tratada vai para `img/` e as medidas para `img/medidas.js`. Depois acrescente o bloco do buquê em `produtos.js`.
+## Mudar preço, nome ou descrição
 
-`fotos-originais/` fica só no computador (está no `.gitignore`), porque as fotos originais têm os preços antigos.
+Abra `produtos.csv` no GitHub, clique no lápis (Edit) e altere a linha do buquê:
 
-## Arquivos
+```
+codigo,nome,preco,descricao
+B05,Buquê permanente,"59,90",Flores que não murcham.
+```
 
+- **Preço:** pode escrever `"59,90"` (com aspas) ou `59.90`. Deixe vazio para aparecer "Consulte o valor".
+- **Texto com vírgula** (nome ou descrição) vai entre aspas: `"Rosas, lírios e trigo"`.
+- **Não mude o código**: é ele que acha a foto.
+- **Tirar um buquê:** apague a linha. **Ordem no site:** a mesma da planilha, separada por faixa de preço.
+
+Depois clique em **Commit changes**. O site atualiza em 1 ou 2 minutos.
+
+## Trocar a foto de um buquê
+
+Envie a foto nova para a pasta `img/` com o nome do código, substituindo a antiga: `B05.webp`, ou `B05.jpg` (se usar .jpg, apague o `B05.webp` antigo). Prefira foto em pé, com até uns 900 px de largura.
+
+## Buquê novo
+
+1. Coloque a foto em `img/` com um código novo, por exemplo `B34.jpg`.
+2. Acrescente a linha `B34,Nome do buquê,"99,90",Descrição` em `produtos.csv`.
+
+## Outros arquivos
+
+- `loja.js`: nome da loja e número do WhatsApp.
 - `index.html`, `estilo.css`, `app.js`: a página.
-- `produtos.js`: a lista de buquês.
-- `img/`: fotos tratadas em WebP.
+- `img/medidas.js`: tamanho das fotos tratadas (só ajuda a página a não pular enquanto carrega; foto nova funciona sem ele).
+- `ferramentas/tratar-fotos.py`: recorta as fotos originais e tira os preços. Rode `python3 ferramentas/tratar-fotos.py`. As originais ficam em `fotos-originais/`, só no computador (`.gitignore`), porque têm os preços antigos.
