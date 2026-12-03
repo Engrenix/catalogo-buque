@@ -20,7 +20,7 @@ SAIDA = RAIZ / "_site"
 ARQUIVOS = ["index.html", "estilo.css", "app.js", "loja.js", "produtos.csv"]
 CAPA = ["B16", "B21", "B32"]  # buquês que aparecem na prévia do catálogo
 
-OLIVA, OLIVA_ESCURO, CREME = "#5b6b2e", "#414d1f", "#fffaf7"
+VINHO, VINHO_ESCURO, CREME = "#7b1e3a", "#5c1229", "#fffaf7"
 TEXTO, TEXTO_2 = "#2a1a1f", "#5e4a50"
 
 FONTES_TITULO = [
@@ -99,7 +99,7 @@ def quebrar(draw, texto, f, largura):
 
 
 def painel(fotos, titulo, preco, rodape, rotulo="TERNURA FLORES"):
-    """Imagem 1200x630: fotos à esquerda, texto à direita, faixa oliva embaixo."""
+    """Imagem 1200x630: fotos à esquerda, texto à direita, faixa vinho embaixo."""
     W, H = 1200, 630
     im = Image.new("RGB", (W, H), CREME)
     x = 0
@@ -109,7 +109,7 @@ def painel(fotos, titulo, preco, rodape, rotulo="TERNURA FLORES"):
         x += larg
     d = ImageDraw.Draw(im)
     esq, larg_txt = x + 56, W - x - 100
-    d.text((esq, 70), rotulo, font=fonte(FONTES_TEXTO, 26), fill=OLIVA)
+    d.text((esq, 70), rotulo, font=fonte(FONTES_TEXTO, 26), fill=VINHO)
     f_tit = fonte(FONTES_TITULO, 58)
     linhas = quebrar(d, titulo, f_tit, larg_txt)
     if len(linhas) > 3:
@@ -120,9 +120,9 @@ def painel(fotos, titulo, preco, rodape, rotulo="TERNURA FLORES"):
         d.text((esq, y), linha, font=f_tit, fill=TEXTO)
         y += int(f_tit.size * 1.18)
     if preco:
-        d.text((esq, y + 24), preco, font=fonte(FONTES_TITULO, 64), fill=OLIVA)
+        d.text((esq, y + 24), preco, font=fonte(FONTES_TITULO, 64), fill=VINHO)
     d.text((esq, H - 110), rodape, font=fonte(FONTES_TEXTO, 28), fill=TEXTO_2)
-    d.rectangle((0, H - 16, W, H), fill=OLIVA_ESCURO)
+    d.rectangle((0, H - 16, W, H), fill=VINHO_ESCURO)
     return im
 
 
@@ -143,7 +143,7 @@ PAGINA = """<!doctype html>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#5b6b2e">
+<meta name="theme-color" content="#7b1e3a">
 <meta http-equiv="refresh" content="0; url={destino}">
 <script>location.replace({destino_js});</script>
 </head>
