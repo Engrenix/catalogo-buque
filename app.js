@@ -78,8 +78,8 @@
     const [w, h] = (window.MEDIDAS || {})[p.codigo] || [900, 1200];
     const preco = p.preco == null ? "Consulte o valor" : real(p.preco);
     const msg = p.preco == null
-      ? `Olá! Vi no catálogo e quero o buquê ${p.codigo} "${p.nome}". Qual o valor?\n${linkItem(p)}`
-      : `Olá! Vi no catálogo e quero o buquê ${p.codigo} "${p.nome}" (${real(p.preco)}).\n${linkItem(p)}`;
+      ? `Olá! Vi no catálogo e quero este buquê:\n\n*${p.nome}*\nQual o valor?\n\n${linkItem(p)}`
+      : `Olá! Vi no catálogo e quero este buquê:\n\n*${p.nome}*\n${real(p.preco)}\n\n${linkItem(p)}`;
     art.innerHTML = `
       <img src="img/${p.codigo}.webp" data-codigo="${p.codigo}" width="${w}" height="${h}" alt="${p.nome}"
            ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
